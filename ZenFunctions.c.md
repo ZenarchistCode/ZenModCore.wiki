@@ -85,4 +85,30 @@ bool IsUnderRoof(fromPos)				// Returns true if the given position is under a ro
 
 array<Object> GetObjectsRayCastCamera()	// Returns a list of objects the player is looking at
 array<Object> GetObjectsRayCastBeneath()// Returns a list of objects underneath the player
+
+void SetPlayerControl(enabled, hideHud)	// Enable/disable player control & HUD (for GUIs)
+void EnablePlayerControl()				// Enable the player's controls (ignore HUD)
+void DisablePlayerControl()				// Disable the player's controls (ignore HUD)
+PlayerBase GetPlayerByIdentity(id)		// Get the PlayerBase for the given PlayerIdentity
+PlayerBase GetPlayerByID(stringID)		// Get the PlayerBase for the given Steam/BattlEye ID
+
+// Get the PlayerBase who sent a chat message based on their chat name
+// Note: names *should* be unique to all players. If two players have the same name one should have (2) on the end.
+PlayerBase GetIdentityFromChatName(string name)
+
+// Get the EntityAI attached to the given slot NAME on the given entity 
+EntityAI GetItemOnSlotBySlotName(notnull EntityAI entityAI, string slot_type)
+
+// Get the EntityAI attached to the given slot ID on the given entity 
+EntityAI GetItemOnSlotBySlotID(notnull EntityAI entityAI, int slot_id)
+
+// Get the first attached entity found with the given classname
+EntityAI GetItemOnSlotByType(notnull EntityAI entityAI, string className)
+
+// Get the nearest territory flag to the given position (Expansion + Basic Territories compatible)
+TerritoryFlag GetNearestTerritoryFlag(vector pos)
+
+// Send the given message to CF Cloud chat with the given position on the map 
+// NOTE: This will use a random player to "deploy" the message @ pos, so ignore player name
+void GameLabs_SendServerDeployed(vector pos, string message)
 ```
