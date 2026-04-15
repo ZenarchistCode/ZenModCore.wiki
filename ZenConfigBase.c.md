@@ -7,9 +7,11 @@ It is a streamlined way to:
 * Register the config as server-side only, client-side only, or both.
 * Register the config to auto-sync via RPC when players connect.
 
-It can also be used to create database-style configs which save to `mpmissions/map/storage_1`. I use this feature for mods like my firewood piles mod which scans the map for firewood piles and saves their locations to this folder, which makes it easier to manage server wipes instead of having these types of files stored in `profiles`.
+It can also be used to create database-style configs which save to `mpmissions/map/storage_1`
 
-Check through the source code to my other mods for robust examples of how to use this framework.
+I use this database feature for mods like my firewood piles mod which scans the map for firewood piles and saves their locations to this folder, which makes it easier to manage server wipes/map changes/etc instead of having these types of files stored in `profiles`.
+
+Check through the source code to my other mods for robust examples of how to use this framework, but below is a basic overview.
 
 # Initialization Functions & Variables
 
