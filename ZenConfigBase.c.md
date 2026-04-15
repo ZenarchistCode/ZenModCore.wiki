@@ -24,7 +24,7 @@ modded class ZenConfigRegister
 	override void RegisterPreload()
 	{
 		super.RegisterPreload(); 
-		//RegisterType(ZenTestConfig); // This will force the game to create instance & auto-load this config type
+		RegisterType(ZenTestConfig); // This will force the game to create instance & auto-load this config type
 	}
 }
 
