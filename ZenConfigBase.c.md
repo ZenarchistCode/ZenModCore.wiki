@@ -1,5 +1,3 @@
-# ZenConfigBase.c
-
 This class is the base framework for all my config files.
 
 It is a streamlined way to:
