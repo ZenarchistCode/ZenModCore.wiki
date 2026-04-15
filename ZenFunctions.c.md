@@ -60,29 +60,29 @@ Available in `4_game` scope and above, and you can use `ZenFunctions.*` to acces
 ```
 void SendGlobalMessage(msg)				// Sends the given message to ALL players on the server 
 void ZenClientMessage(msg)				// Displays a text message on the client (only works client-side)
-void DebugMessage(msg)					// Displays a [CLIENT] or [SERVER] debug message based on where it's triggered
+void DebugMessage(msg)					// Displays a [CLIENT] or [SERVER] debug message
 void SendPlayerMessage(player, msg)		// Send a message to the given player 
 
 bool IsRaining()						// Return true if the rain is higher than a tiny trickle
-int GetCameraPitch()					// Return player's camera pitch angle (useful for actions @ sky/ground - client only!)
+int GetCameraPitch()					// Return player's client camera pitch angle (useful for actions @ sky/ground)
 void OrientObjectToPosition(obj, pos)	// Orientate the given object towards the given vector position 
 vector GetRandomPointInCircle(pos, r)	// Return a random vector pos within the given 'r' circle radius in meters
 
-// Returns a vector coordinate X meters closer to the player, from the original position, based on the player's direction
+// Returns a vector coordinate X meters closer to the player, from the original position, based on player's direction
 vector MovePositionCloserToThisPosition(origPos, playerOrientation, meters)
 
 bool HasItemType(player, item)			// Return true if the given player has the given item classname
-bool SetQuantity(item, quantity)		// Set the given item's quantity regardless of its type (itembase, weapon, ammo, magazine etc)
+bool SetQuantity(item, quantity)		// Set the given item's quantity regardless of its item type
 
 // Move the inventory from the old item to the new item, and (optionally) delete the old item.
 // This should ideally be used on items with identical cargo & attachments (eg. painting a bag).
 // Note: I have experienced crashing at times with this function - use at your own risk & test it!
 bool MoveInventory(oldItem, newItem, bool deleteOldItem = true)
 
-string string GetTimeToString(seconds)		// Returns a readable time string based on the given seconds 
+string string GetTimeToString(seconds)	// Returns a readable time string based on the given seconds 
 
-bool IsUnderRoof(fromPos)					// Returns true if the given position is under a roof
+bool IsUnderRoof(fromPos)				// Returns true if the given position is under a roof
 
-array<Object> GetObjectsRayCastCamera()		// Returns a list of objects the player is looking at
-array<Object> GetObjectsRayCastBeneath()	// Returns a list of objects underneath the player
+array<Object> GetObjectsRayCastCamera()	// Returns a list of objects the player is looking at
+array<Object> GetObjectsRayCastBeneath()// Returns a list of objects underneath the player
 ```
