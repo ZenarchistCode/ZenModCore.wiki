@@ -17,7 +17,7 @@ The main variables & functions you need to understand when interacting with this
 
 ```
 // A global reference to your config's instance.
-ref ZenConfigBase g_YourConfigName;
+ref YourConfigClassName g_YourConfigName;
 
 // This global getter structure makes my mod auto-load & register the config file if it is not loaded already.
 static YourConfigClassName GetYourConfig()
@@ -36,7 +36,14 @@ modded class ZenConfigRegister
 	}
 }
 
-class YourConfigClassName extends ZenConfigBase {} // Inherit your config from ZenConfigBase
+// Inherit your config from ZenConfigBase
+class YourConfigClassName extends ZenConfigBase 
+{
+	override void OnRegistered()
+	{
+		g_YourConfigName = this; // Assign this instance to your global variable.
+	}
+} 
 ```
 
 # Main Config Functions
