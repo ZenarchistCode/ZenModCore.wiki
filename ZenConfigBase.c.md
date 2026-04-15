@@ -11,6 +11,8 @@ It can also be used to create database-style configs which save to `mpmissions/m
 
 Check through the source code to my other mods for robust examples of how to use this framework.
 
+# Initialization Functions & Variables
+
 The main variables & functions you need to understand when interacting with this base config class are these:
 
 ```
@@ -18,14 +20,92 @@ The main variables & functions you need to understand when interacting with this
 ref ZenConfigBase g_YourConfigName;
 
 // This global getter structure makes my mod auto-load & register the config file if it is not loaded already.
-static ZenTestConfig GetYourConfig()
+static YourConfigClassName GetYourConfig()
 {
 	if (!g_YourConfigName) GetZenConfigRegister().RegisterConfig(YourConfigClassName);
 	return g_YourConfigName;
 }
+
+// ZenConfigRegister handles all the management (loading, caching, client syncing etc) of config instances.
+modded class ZenConfigRegister
+{
+	override void RegisterPreload()
+	{
+		super.RegisterPreload(); 
+		RegisterType(ZenTestConfig); // This will force the game to create instance & auto-load this config type
+	}
+}
 ```
 
-Here is a code example for how to use this class:
+# Main Config Functions
+
+Override these functions to specify config parameters:
+
+```
+	// This will return either profiles/YourModName/
+	// If it is running client-side, the GetClientProfilesFolder() will
+	// automatically get the IP address + port number to use as a sub-folder
+	// so that settings are server-specific instead of applying to all servers
+	// running the mod.
+	string GetRootFolder()       		
+	{ 
+		#ifdef SERVER
+		return ZenConstants.GetProfilesFolder("YourModName"); 
+		#else 
+		return ZenConstants.GetClientProfilesFolder("YourModName");
+		#endif
+	}
+	
+	// Returns a sub folder (ie. filepath = GetRootFolder() + GetFolderName())
+	string 			GetFolderName()       		{ return ""; } // "" = no subfolder
+	
+	// Don't override this unless you want to change the filename to be something other than ClassName.json
+	string 			GetFileName()         		{ return ClassName() + ".json"; }
+	
+	// Changing this value will force a brand new file to be created. Whatever settings which can be 
+	// loaded will be loaded from the old file, any incompatible setting values will be ignored, and 
+	// the old file will be backed up to "YourConfigClassName.json.oldVersionNumber"
+	string    		GetCurrentVersion()   		{ return "1.29.1"; }
+	
+	// This is used for only syncing a config file if its value differs from the server's.
+	// For an example, see my ZenHints mod.
+	string 			GetSyncVersion() 			{ return GetCurrentVersion(); }
+	
+	// Override this to tell the game whether or not to load this config from file or just create it in memory
+	bool 			ShouldLoadConfig()			{ return true; }
+	
+	// Override this to tell the game this file should be loaded on the server 
+	bool			ShouldLoadOnServer() 		{ return false; }
+	
+	// Override this to tell the game this file should be loaded on the client
+	bool			ShouldLoadOnClient() 		{ return false; }
+	
+	// Override this to tell the game this file should be synced to the client when players login
+	bool			ShouldSyncToClient()		{ return false; }
+	
+	// Override this to tell the game this file should be auto-saved when the server shuts down
+	bool 			ShouldSaveOnShutdown() 		{ return false; }
+	
+	// Override this to tell the game this file should trigger debug prints
+	bool 			ShouldDebugPrint()			{ return true; }
+	
+	// Returns true if the client has received the config from the server
+	bool			HasReceivedSync()			{ return GetZenConfigRegister().HasReceivedSync(this); }
+	
+	// Due to the nature of config registration, all registered configs will load on both client & server
+	// If a config is intended to be client or server-side only, override the relevant bool to force it to auto-delete
+	// itself from memory if it's not required.
+	bool			IsClientOnlyConfig()		{ return false; }
+	bool 			IsServerOnlyConfig()		{ return false; }
+
+	// Override this function to set your config's default values when it is initially generated
+	void 			SetDefaults() {}
+	
+	// Override this function to handle specific migration updates from an old version to a new version
+	void 			Migrate(string fromVersion, string toVersion) {}
+```
+
+Here is a basic code example for how to use this class:
 
 ```ref ZenTestConfig g_ZenTestConfig;
 
