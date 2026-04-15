@@ -35,6 +35,8 @@ modded class ZenConfigRegister
 		RegisterType(ZenTestConfig); // This will force the game to create instance & auto-load this config type
 	}
 }
+
+class YourConfigClassName extends ZenConfigBase {} // Inherit your config from ZenConfigBase to be treated as a child class.
 ```
 
 # Main Config Functions
