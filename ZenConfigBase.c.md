@@ -36,7 +36,7 @@ modded class ZenConfigRegister
 	}
 }
 
-class YourConfigClassName extends ZenConfigBase {} // Inherit your config from ZenConfigBase to be treated as a child class.
+class YourConfigClassName extends ZenConfigBase {} // Inherit your config from ZenConfigBase
 ```
 
 # Main Config Functions
