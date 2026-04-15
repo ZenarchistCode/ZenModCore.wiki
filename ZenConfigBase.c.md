@@ -9,6 +9,22 @@ It is a streamlined way to:
 
 It can also be used to create database-style configs which save to `mpmissions/map/storage_1`. I use this feature for mods like my firewood piles mod which scans the map for firewood piles and saves their locations to this folder, which makes it easier to manage server wipes instead of having these types of files stored in `profiles`.
 
+Check through the source code to my other mods for robust examples of how to use this framework.
+
+The main variables & functions you need to understand when interacting with this base config class are these:
+
+```
+// A global reference to your config's instance.
+ref ZenConfigBase g_YourConfigName;
+
+// This global getter structure makes my mod auto-load & register the config file if it is not loaded already.
+static ZenTestConfig GetYourConfig()
+{
+	if (!g_YourConfigName) GetZenConfigRegister().RegisterConfig(YourConfigClassName);
+	return g_YourConfigName;
+}
+```
+
 Here is a code example for how to use this class:
 
 ```ref ZenTestConfig g_ZenTestConfig;
