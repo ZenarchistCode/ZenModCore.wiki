@@ -43,6 +43,8 @@ class YourConfigClassName extends ZenConfigBase
 	{
 		g_YourConfigName = this; // Assign this instance to your global variable.
 	}
+
+	// Override any specific config functions you require here.
 } 
 ```
 
